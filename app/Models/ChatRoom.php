@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class chatRoom extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+
+        'name'
+    ];
+
+    // messagesとのリレーション関係
+
+    public function messages() {
+
+        return $this->hasMany(Message::class);
+    }
+
+}
