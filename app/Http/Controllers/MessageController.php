@@ -46,8 +46,9 @@ class MessageController extends Controller
         ],200);
     }
 
-    public function index(ChatRoom $ChatRoom) {
+    public function index(ChatRoom $chatRoom) {
         
-        return response()->json(Message::where('chat_room_id', $ChatRoom->id)->get());
+
+        return response()->json(Message::where('chat_room_id', $chatRoom->id)->get());
     }
 }

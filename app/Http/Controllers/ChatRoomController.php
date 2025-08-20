@@ -6,13 +6,13 @@ use App\Models\ChatRoom;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
-class chatRoomController extends Controller
+class ChatRoomController extends Controller
 {
     public function index() {
 
-        $ChatRooms = chatRoom::all();
+        $chatRooms = chatRoom::all();
 
-        return view('chat_rooms.index', compact('ChatRooms'));
+        return view('chat_rooms.index', compact('chatRooms'));
     }
 
     public function store(Request $request) {
@@ -27,16 +27,15 @@ class chatRoomController extends Controller
             return redirect()->back()->withInput()->withErrors($validator);
         }
 
-        $ChatRoom = new ChatRoom();
+        $chatRoom = new ChatRoom();
 
-        $ChatRoom->name = $request->input('name');
-        $ChatRoom->save();
-
-        return redirect()->route('chat_rooms.index', compact('ChatRoom'));
+        $chatRoom->name = $request->input('name');
+        $chatRoom->save();
+        return redirect()->route('chat_rooms.index', compact('chatRoom'));
     }
 
-    public function show(ChatRoom $ChatRoom) {
-
-        return view('chat_rooms.show', compact('ChatRoom'));
+    public function show(ChatRoom $chatRoom) {
+        $messages = $chatRoom->messages()->get();
+        return view('chat_rooms.show', compact('chatRoom', 'messages'));
     }
 }

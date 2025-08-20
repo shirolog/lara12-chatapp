@@ -20,15 +20,16 @@
             </form>
 
             <ul class="border-b py-2">
-                @foreach($ChatRooms as $ChatRoom)
+                @foreach($chatRooms as $chatRoom)
                     <li class="flex mb-3">
-                        <p>{{ $ChatRoom->id }}.</p>
-                        <p class="font-bold mr-1">{{ $ChatRoom->name }}</p>
-                        <a href="{{ route('chat_rooms.show', $ChatRoom->id) }}" class="bg-blue-500 hover:bg-blue-700 text-white px-2 rounded">入室する</a>
+                        <p>{{ $chatRoom->id }}.</p>
+                        <p class="font-bold mr-1">{{ $chatRoom->name }}</p>
+                        <a href="{{ route('chat_rooms.show', $chatRoom->id) }}" class="bg-blue-500 hover:bg-blue-700 text-white px-2 rounded">入室する</a>
+                      
                     </li>
                 @endforeach
             </ul>
-        @if($ChatRooms->isEmpty())
+        @if($chatRooms->isEmpty())
             <p>チャットルームはありません。</p>
         @endif
     </div>
